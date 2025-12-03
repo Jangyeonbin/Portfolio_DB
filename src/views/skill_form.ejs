@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('partials/nav', { title: title, user: user }) %>
+    
+    <div class="container">
+        <h1>[<%= title %>]</h1>
+        
+        <form action="/skill/add" method="POST" class="add-todo-form">
+            
+            <label for="name">스킬 이름 (Name):</label>
+            <input type="text" id="name" name="name" placeholder="예: JavaScript" required>
+            
+            <label for="category">카테고리 (Category):</label>
+            <input type="text" id="category" name="category" placeholder="예: Frontend" required>
+            
+            <button type="submit">스킬 추가하기</button>
+        </form>
+    </div>
+</body>
+</html>

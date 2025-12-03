@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('partials/nav', { title: title, user: user }) %>
+    
+    <div class="container">
+        <h1>[<%= title %>]</h1>
+        
+        <form action="<%= formAction %>" method="POST" class="add-todo-form">
+            
+            <label for="title">프로젝트 제목 (Title):</label>
+            <input type="text" id="title" name="title" value="<%= project.title || '' %>" required>
+            
+            <label for="description">설명 (Description):</label>
+            <textarea id="description" name="description" rows="5" required><%= project.description || '' %></textarea>
+
+            <label for="start_date">시작일 (Start Date):</label>
+            <input type="date" id="start_date" name="start_date" value="<%= project.start_date ? new Date(project.start_date).toISOString().split('T')[0] : '' %>" required>
+            
+            <label for="end_date">종료일 (End Date):</label>
+            <input type="date" id="end_date" name="end_date" value="<%= project.end_date ? new Date(project.end_date).toISOString().split('T')[0] : '' %>" required>
+
+            <label for="imate_url">이미지 URL (Image URL):</label>
+            <input type="url" id="imate_url" name="imate_url" value="<%= project.imate_url || '' %>" placeholder="https://..." required>
+            
+            <label for="github_repo">GitHub 저장소 (Repo URL):</label>
+            <input type="url" id="github_repo" name="github_repo" value="<%= project.github_repo || '' %>" placeholder="https://github.com/..." required>
+            
+            <label for="display_order">표시 순서 (Display Order):</label>
+            <input type="number" id="display_order" name="display_order" value="<%= project.display_order || '1' %>" required>
+            
+            <button type="submit">저장하기</button>
+        </form>
+    </div>
+</body>
+</html>

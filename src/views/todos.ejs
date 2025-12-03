@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= (typeof adminInfo !== 'undefined') ? adminInfo.name + "'s Portfolio" : "Portfolio" %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('partials/nav', { title: "Portfolio", user: user }) %>
+    
+    <div class="container">
+        
+        <% if (typeof adminInfo !== 'undefined') { %>
+            <section id="about">
+                <h1><%= adminInfo.name %></h1>
+                <h2><%= adminInfo.job_title %></h2>
+                <p><%= adminInfo.about_me %></p>
+                
+                <p style="color: #555; font-size: 1.1em;">
+                    <strong>Email:</strong> <%= adminInfo.email %> | 
+                    <a href="<%= adminInfo.github_url %>" target="_blank"><strong>GitHub</strong></a>
+                </p>
+                
+                <% if (user && user.username === 'MasterUser') { %>
+                    <a href="/admin/edit-about" style="color:red;">[소개 편집]</a>
+                <% } %>
+            </section>
+        <% } %>
+
+        <hr>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <% if (user && user.username === 'MasterUser') { %>
+                <a href="/project/add" style="color:red;">[+ 새 프로젝트 추가]</a>
+            <% } %>
+
+            <% projects.forEach(project => { %>
+                <div class="project-card"> 
+                    
+                    <% if (project.imate_url) { %>
+                        <img src="<%= project.imate_url %>" alt="<%= project.title %>" class="project-image">
+                    <% } %>
+
+                    <h3><%= project.title %></h3>
+                    <p><%= project.description %></p>
+                    
+                    <p>
+                        <strong>기간:</strong> 
+                        <%= new Date(project.start_date).toISOString().split('T')[0] %> ~ 
+                        <%= new Date(project.end_date).toISOString().split('T')[0] %>
+                    </p>
+                    
+                    <% if (user && user.username === 'MasterUser') { %>
+                        <a href="/project/edit/<%= project.id %>" style="color:red;">[편집]</a>
+                        <a href="/project/delete/<%= project.id %>" style="color:red;">[삭제]</a>
+                    <% } %>
+                </div>
+            <% }); %>
+        </section>
+        
+        <section id="skills">
+            <h2>Skills</h2>
+            <% if (user && user.username === 'MasterUser') { %>
+                <a href="/skill/add" style="color:red;">[+ 새 스킬 추가]</a>
+            <% } %>
+            
+            <ul>
+            <% skills.forEach(skill => { %>
+                <li>
+                    <%= skill.name %> (<%= skill.category %>)
+                    <% if (user && user.username === 'MasterUser') { %>
+                        <a href="/skill/delete/<%= skill.id %>" style="color:red;">[삭제]</a>
+                    <% } %>
+                </li>
+            <% }); %>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

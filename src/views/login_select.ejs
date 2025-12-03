@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 선택</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/login.css">
+    <style>
+        /* 버튼을 나란히 놓기 위한 간단한 스타일 */
+        .select-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* 버튼 사이 간격 */
+            margin-top: 20px;
+        }
+        .select-buttons a {
+            text-decoration: none;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .select-buttons a.visitor {
+            background-color: #28a745; /* 방문자 버튼은 초록색 */
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h2>방문 유형을 선택하세요</h2>
+            <p>게시판을 어떻게 이용하시겠습니까?</p>
+            
+            <div class="select-buttons">
+                <a href="/todos" class="visitor">방문자</a>
+                
+                <a href="/login/admin" class="admin">관리자</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
